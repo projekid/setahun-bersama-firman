@@ -3,229 +3,445 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Setahun Bersama Firman · Rencana Baca Alkitab 2027</title>
-<meta name="description" content="Baca seluruh Alkitab dalam 1 tahun: saat teduh pagi + bacaan malam, lengkap dengan jurnal pribadi.">
+<title>Setahun Bersama Firman · Dashboard Alkitab 2027</title>
+<meta name="description" content="Baca seluruh Alkitab dalam 1 tahun: saat teduh pagi + bacaan malam, kalender interaktif, dan jurnal pribadi.">
 <meta property="og:title" content="Setahun Bersama Firman · 2027">
-<meta property="og:description" content="Rencana baca Alkitab 1 tahun: pagi untuk saat teduh, malam sebelum tidur. Lengkap dengan jurnal pribadi.">
-<meta name="theme-color" content="#f49a6c">
+<meta property="og:description" content="Rencana baca Alkitab 1 tahun dengan desain kalender & jurnal pribadi.">
+<meta name="theme-color" content="#ede7e0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f7f2ea; --card:#ffffff; --ink:#2a2520; --muted:#8c8177; --line:#eee5d8; --hair:#f1e9dc;
-    --sun:#ee9b32; --sun-ink:#b87012; --sun-soft:#fff4e1; --night:#41528a; --night-soft:#eef0fb;
-    --ok:#3c9a68; --ok-soft:#e6f5ec; --r:20px;
-    --shadow:0 1px 2px rgba(60,40,20,.04), 0 8px 24px rgba(60,40,20,.07);
+    --outer:#ece5dd;
+    --shell:#fbf8f5;
+    --ink:#463e38;
+    --ink-soft:#6d635b;
+    --muted:#91867d;
+    --line:#e8dfd6;
+    --blush:#f5eee9;
+    --blush-pill:#ece4de;
+    --rose:#e8d4d1;
+    --rose-deep:#c3a09a;
+    --sage:#bac2b9;
+    --sage-deep:#7b8a7c;
+    --ivory:#f6f1ec;
+    --sand:#f4ede7;
+    --pill-1:#e1e5e3;
+    --pill-2:#efe7e0;
+    --pill-3:#ebd9d6;
+    --r-shell:28px;
+    --r-card:20px;
+    --r-pill:14px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-  .serif{font-family:"Fraunces",Georgia,serif}
+  body{
+    margin:0; padding:24px 14px 48px;
+    background:radial-gradient(circle at 15% 10%, #f5efe8 0%, var(--outer) 60%, #e4dbd1 100%);
+    color:var(--ink);
+    font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
 
-  /* ---------- HERO ---------- */
-  .hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:56px 20px 120px;
-    background:linear-gradient(160deg,#ffd38f 0%,#f7a36a 28%,#d0738a 55%,#7b5fa6 78%,#33407a 100%)}
-  .hero::before{content:"";position:absolute;inset:0;opacity:.55;pointer-events:none;
-    background:
-      radial-gradient(2px 2px at 82% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 48%,#fff,transparent),
-      radial-gradient(1.5px 1.5px at 70% 12%,#fff,transparent),radial-gradient(2px 2px at 76% 64%,#fff,transparent),
-      radial-gradient(1px 1px at 94% 74%,#fff,transparent),radial-gradient(1.5px 1.5px at 62% 30%,#fff,transparent)}
-  .sunorb{position:absolute;width:220px;height:220px;border-radius:50%;left:-90px;top:-90px;opacity:.55;
-    background:radial-gradient(circle,#fff6d6 0%,rgba(255,226,150,.6) 35%,transparent 70%)}
-  .hero .tag{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);
-    font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase}
-  .hero h1{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:clamp(36px,7vw,62px);line-height:1.05;margin:16px 0 10px;
-    text-shadow:0 1px 2px rgba(110,40,50,.45),0 3px 18px rgba(110,40,60,.45)}
-  .hero .tag,.hero .subline,.verse{text-shadow:0 1px 8px rgba(110,40,60,.3)}
-  .hero .subline{font-size:14px;opacity:.92;letter-spacing:.2px}
-  .hero h1 em{font-weight:500}
-  .verse{max-width:520px;margin:18px auto 0;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:18px;line-height:1.5;opacity:.95}
-  .verse span{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-style:normal;font-size:11px;letter-spacing:1.4px;margin-top:6px;opacity:.85}
-  .namebox{margin:22px auto 0;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
-    padding:8px 16px;border-radius:99px;backdrop-filter:blur(6px);font-size:13.5px}
-  .namebox span{font-family:"Fraunces",Georgia,serif;font-style:italic;opacity:.9}
-  .namebox input{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.4);color:#fff;font:inherit;font-weight:600;width:148px;outline:none;padding:1px 2px}
-  .namebox input::placeholder{color:rgba(255,255,255,.72);font-weight:400}
+  /* ---------- MAIN SHELL ---------- */
+  .shell{
+    max-width:940px; margin:0 auto;
+    background:var(--shell);
+    border-radius:var(--r-shell);
+    padding:24px 26px 28px;
+    box-shadow:0 2px 6px rgba(70,55,40,.04), 0 20px 50px rgba(70,55,40,.09);
+    border:1px solid rgba(255,255,255,.8);
+  }
 
-  /* ---------- LAYOUT ---------- */
-  .wrap{max-width:880px;margin:-80px auto 0;padding:0 16px 40px;position:relative}
-  .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line)}
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:11px; min-width:0}
+  .bento-ic{
+    display:grid; grid-template-columns:1fr 1fr; gap:3px; width:22px; height:22px; flex:none;
+  }
+  .bento-ic span{border-radius:4px; background:var(--sage-deep)}
+  .bento-ic span:first-child{background:var(--ink)}
+  .brand-txt h1{margin:0; font-size:17px; font-weight:700; letter-spacing:-.2px; line-height:1.2}
+  .brand-txt .owner{display:flex; align-items:center; gap:5px; font-size:12.5px; color:var(--muted); margin-top:2px}
+  .brand-txt input{
+    border:0; border-bottom:1px dashed #cfc4b8; background:transparent; color:var(--ink);
+    font:inherit; font-weight:600; width:130px; outline:none; padding:0 2px;
+  }
+  .brand-txt input:focus{border-bottom-color:var(--sage-deep)}
+  .brand-txt input::placeholder{color:#b6aaa0; font-weight:400}
 
-  /* stats */
-  .stats{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:22px 24px}
-  .ring{position:relative;width:118px;height:118px}
-  .ring svg{transform:rotate(-90deg)}
-  .ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .ring .pct b{font-size:24px;font-family:"Fraunces",Georgia,serif}
-  .ring .pct small{font-size:11px;color:var(--muted)}
-  .chips3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .stat{background:var(--bg);border-radius:14px;padding:12px 14px}
-  .stat b{display:block;font-size:22px;font-family:"Fraunces",Georgia,serif}
-  .stat small{color:var(--muted);font-size:12px}
-  .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:600;transition:.15s}
-  .btn:hover{border-color:var(--ink);background:var(--bg)}
+  .actions{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .icbtn{
+    display:inline-flex; align-items:center; gap:6px;
+    border:1px solid var(--line); background:#fff; color:var(--ink-soft);
+    padding:7px 11px; border-radius:12px; cursor:pointer; font:inherit; font-size:12px; font-weight:600;
+    transition:.15s;
+  }
+  .icbtn svg{width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  .icbtn:hover{border-color:#cfc3b7; color:var(--ink); background:var(--blush)}
 
-  /* section titles */
-  .sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:34px 4px 12px}
-  .sec h2{margin:0;font-family:"Fraunces",Georgia,serif;font-size:26px;font-weight:700}
-  .sec span{color:var(--muted);font-size:13px;font-family:"Fraunces",Georgia,serif;font-style:italic}
+  /* ---------- VERSE / COUNTDOWN STRIP ---------- */
+  .strip{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--ivory); border-radius:14px; padding:11px 16px; margin-bottom:18px;
+    font-size:13px; color:var(--ink-soft);
+  }
+  .strip em{font-family:"Fraunces",Georgia,serif; font-style:italic; color:var(--ink); font-size:13.5px}
+  .strip .badge{
+    font-size:12px; font-weight:600; color:var(--ink); background:var(--rose);
+    padding:4px 11px; border-radius:99px; white-space:nowrap;
+  }
 
-  /* month chips */
-  .months{position:sticky;top:0;z-index:10;display:flex;gap:8px;overflow-x:auto;padding:12px 4px;margin:0 -4px;
-    background:linear-gradient(var(--bg) 80%,transparent);scrollbar-width:none}
-  .months::-webkit-scrollbar{display:none}
-  .mchip{flex:none;border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:99px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);position:relative;transition:.15s}
-  .mchip:hover{border-color:#d4c7b6}
-  .mchip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .mchip i{display:block;height:3px;border-radius:2px;background:var(--line);margin-top:5px;overflow:hidden}
-  .mchip i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--ok)}
-  .mchip.active i{background:rgba(255,255,255,.25)}
+  /* ---------- BENTO GRID ---------- */
+  .bento{display:grid; grid-template-columns:1.06fr 1fr; gap:18px; align-items:start}
+  .col{display:flex; flex-direction:column; gap:18px}
+  .widget{border-radius:var(--r-card); padding:20px}
+  .w-blush{background:var(--blush)}
+  .w-sage{background:var(--sage)}
+  .w-rose{background:var(--rose)}
+  .w-ivory{background:var(--ivory)}
+  .w-sand{background:var(--sand)}
 
-  /* ---------- DAY CARD (EDITORIAL) ---------- */
-  .day{display:grid;grid-template-columns:72px 1fr;gap:18px;padding:18px 20px;margin:12px 0;transition:.2s}
-  .day.is-today{border:1.5px solid var(--sun);box-shadow:0 10px 30px rgba(238,155,50,.15)}
-  .day.done .date{background:var(--ok-soft);color:var(--ok)}
-  .date{border-radius:14px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px;text-align:center;align-self:start}
-  .dnum{font-family:"Fraunces",Georgia,serif;font-size:28px;font-weight:700;line-height:1}
-  .dmon{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.1px;margin-top:3px}
-  .dname{font-size:11px;color:var(--muted);margin-top:4px}
-  .day.done .dname{color:var(--ok)}
+  .whead{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px}
+  .wtitle{display:flex; align-items:center; gap:10px}
+  .wtitle svg{width:20px; height:20px; stroke:var(--ink-soft); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none}
+  .wtitle b{display:block; font-size:12px; font-weight:700; letter-spacing:1.1px; text-transform:uppercase; color:var(--ink)}
+  .wtitle small{display:block; font-size:11.5px; color:var(--muted); margin-top:1px; letter-spacing:.3px; text-transform:uppercase}
+  .w-sage .wtitle small{color:#4f5a50}
+  .w-sage .wtitle svg{stroke:#465247}
+  .w-rose .wtitle small{color:#7a605b}
+  .w-rose .wtitle svg{stroke:#7a605b}
 
-  .reads{display:grid;grid-template-columns:1fr 1fr;gap:0}
-  .read{display:flex;gap:12px;align-items:center;padding:6px 4px;cursor:pointer;transition:.15s}
-  .read.sun{padding-right:18px;border-right:1px solid var(--hair)}
-  .read.night{padding-left:18px}
-  .read input{position:absolute;opacity:0;pointer-events:none}
-  .tick{flex:none;width:24px;height:24px;border-radius:50%;border:1.8px solid #d7cbb9;background:#fff;display:grid;place-items:center;transition:.2s;color:#fff}
-  .tick svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;transform:scale(0);transition:.2s}
-  .read:hover .tick{border-color:var(--ink)}
-  .read input:checked + .tick{background:var(--ok);border-color:var(--ok)}
-  .read input:checked + .tick svg{transform:scale(1)}
-  .read input:focus-visible + .tick{outline:3px solid #f6cf93}
+  /* ---------- BACAAN (TO-DO STYLE) ---------- */
+  .nav-day{display:flex; align-items:center; gap:4px}
+  .mini-btn{
+    border:0; background:rgba(255,255,255,.7); color:var(--ink); width:28px; height:28px; border-radius:9px;
+    cursor:pointer; display:grid; place-items:center; font-size:14px; font-weight:700; transition:.15s;
+  }
+  .mini-btn:hover{background:#fff}
+  .mini-btn.txt{width:auto; padding:0 10px; font-size:11.5px; font-weight:600; white-space:nowrap}
 
-  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none}
-  .sun .dot{background:var(--sun)} .night .dot{background:var(--night)} .dot.ok{background:var(--ok)}
+  .todo-list{display:flex; flex-direction:column; gap:10px}
+  .todo{
+    display:flex; align-items:center; gap:12px;
+    background:var(--blush-pill); border-radius:var(--r-pill); padding:13px 14px;
+    transition:.15s;
+  }
+  .todo:hover{background:#e7ddd6}
+  .todo-chk{display:flex; align-items:center; gap:12px; flex:1; min-width:0; cursor:pointer}
+  .todo-chk input{position:absolute; opacity:0; pointer-events:none}
+  .box{
+    flex:none; width:22px; height:22px; border-radius:7px; border:1.8px solid #b5aaa0; background:rgba(255,255,255,.55);
+    display:grid; place-items:center; color:#fff; transition:.18s;
+  }
+  .box svg{width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; transform:scale(0); transition:.18s}
+  .todo-chk input:checked + .box{background:var(--sage-deep); border-color:var(--sage-deep)}
+  .todo-chk input:checked + .box svg{transform:scale(1)}
+  .todo-chk input:focus-visible + .box{outline:3px solid var(--rose-deep)}
 
-  .rtxt{flex:1;min-width:0}
-  .rtxt small{display:flex;align-items:center;gap:6px;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:13.5px;font-weight:500;line-height:1.2}
-  .sun .rtxt small{color:var(--sun-ink)} .night .rtxt small{color:var(--night)}
-  .rtxt b{display:block;font-family:"Fraunces",Georgia,serif;font-size:18px;font-weight:700;margin-top:3px;line-height:1.25}
-  .read input:checked ~ .rtxt b{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.22)}
+  .todo-txt{min-width:0}
+  .todo-txt b{display:block; font-size:15px; font-weight:700; color:var(--ink); line-height:1.25}
+  .todo-txt small{display:block; font-size:12px; color:var(--muted); margin-top:2px}
+  .todo-chk input:checked ~ .todo-txt b{color:var(--muted); text-decoration:line-through}
 
-  .baca{flex:none;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#d6cab9;font-size:12.5px;font-weight:600;padding:4px 2px;color:var(--ink);white-space:nowrap;transition:.15s}
-  .sun .baca:hover{color:var(--sun-ink);text-decoration-color:var(--sun-ink)}
-  .night .baca:hover{color:var(--night);text-decoration-color:var(--night)}
+  .yv-wrap{display:flex; flex-direction:column; gap:5px; align-items:flex-end; flex:none}
+  .yv{
+    display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+    background:#fff; color:var(--ink); border:1px solid var(--line);
+    padding:6px 11px; border-radius:99px; font-size:12px; font-weight:600; white-space:nowrap; transition:.15s;
+  }
+  .yv:hover{background:var(--ink); color:#fff; border-color:var(--ink)}
 
-  /* journal */
-  .jr{grid-column:1/-1;border-top:1px solid var(--hair);padding-top:11px;margin-top:2px}
-  .jr summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:14.5px;font-weight:500;color:var(--sun-ink);padding:2px 0}
-  .jr summary::-webkit-details-marker{display:none}
-  .jr summary::after{content:"›";margin-left:auto;font-family:"Plus Jakarta Sans",sans-serif;font-style:normal;font-size:18px;color:var(--muted);transition:.2s}
-  .jr[open] summary::after{transform:rotate(90deg)}
-  .jr summary.filled{color:var(--ok)}
-  .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;padding:16px;border-radius:16px;
-    background:repeating-linear-gradient(#fffdf8 0 31px,#f3ebdd 31px 32px)}
-  .fields .full{grid-column:1/-1}
-  .fields label{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.2px}
-  .fields input,.fields textarea{width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;
-    font:inherit;font-size:14px;line-height:1.5;color:var(--ink);resize:vertical;transition:.15s}
-  .fields textarea{min-height:84px}
-  .fields input:focus,.fields textarea:focus{outline:none;border-color:var(--sun);box-shadow:0 0 0 3px #fbe3bd}
+  .day-foot{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin-top:12px; padding-top:10px; border-top:1px dashed #dfd5cc;
+    font-size:12px; color:var(--muted);
+  }
 
-  /* countdown */
-  .count{padding:14px 18px;border-radius:16px;background:linear-gradient(90deg,var(--sun-soft),var(--night-soft));margin-bottom:6px;font-size:14px;border:1px solid var(--line)}
-  .count b{font-family:"Fraunces",Georgia,serif;font-size:18px}
+  /* ---------- HABITS / PROGRES (SAGE CARD) ---------- */
+  .habit-list{display:flex; flex-direction:column; gap:10px}
+  .habit{
+    display:flex; align-items:center; gap:12px;
+    border-radius:99px; padding:11px 16px;
+  }
+  .habit.h1{background:var(--pill-1)}
+  .habit.h2{background:var(--pill-2)}
+  .habit.h3{background:var(--pill-3)}
+  .habit svg{width:20px; height:20px; stroke:var(--ink-soft); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none}
+  .habit b{display:block; font-size:14px; font-weight:700; color:var(--ink); line-height:1.2}
+  .habit small{display:block; font-size:12px; color:var(--ink-soft); margin-top:1px}
 
-  /* how to */
-  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .how .card{padding:20px}
-  .how .num{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:24px;font-weight:500;line-height:1;margin-bottom:8px}
-  .how .num.n1{color:var(--sun-ink)} .how .num.n2{color:var(--night)} .how .num.n3{color:var(--ok)}
-  .how h3{margin:0 0 6px;font-family:"Fraunces",Georgia,serif;font-size:16px;font-weight:700}
-  .how p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+  /* ---------- CALENDAR (DUSTY ROSE CARD) ---------- */
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center}
+  .cal-dow{font-size:11.5px; font-weight:700; color:#745c58; padding:4px 0 8px}
+  .cal-day{
+    position:relative; border:0; background:transparent; color:var(--ink);
+    height:36px; border-radius:50%; cursor:pointer; font:inherit; font-size:13.5px; font-weight:500;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    margin:0 auto; width:36px; transition:.15s;
+  }
+  .cal-day:hover{background:rgba(255,255,255,.45)}
+  .cal-day.is-today{box-shadow:inset 0 0 0 1.5px #7c5c57}
+  .cal-day.selected{background:var(--rose-deep); color:#fff; font-weight:700}
+  .cal-day .pip{
+    position:absolute; bottom:3px; width:5px; height:5px; border-radius:50%;
+  }
+  .cal-day .pip.full{background:var(--sage-deep)}
+  .cal-day .pip.half{background:#b8946e}
+  .cal-day.selected .pip{background:#fff}
 
-  footer{text-align:center;color:var(--muted);font-size:12px;padding:34px 16px 54px;line-height:1.75}
-  footer .serif{font-size:16px;color:var(--ink);font-style:italic}
+  .cal-legend{
+    display:flex; gap:14px; justify-content:center; margin-top:12px; padding-top:10px;
+    border-top:1px solid rgba(122,96,91,.15); font-size:11px; color:#745c58;
+  }
+  .cal-legend span{display:inline-flex; align-items:center; gap:5px}
+  .cal-legend i{width:7px; height:7px; border-radius:50%; display:inline-block}
 
-  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;transition:.25s;z-index:50;pointer-events:none}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
+  /* ---------- JOURNAL (NOTES CARD) ---------- */
+  .saved-tag{font-size:11.5px; color:var(--sage-deep); font-weight:600; opacity:0; transition:.2s}
+  .saved-tag.show{opacity:1}
+  .jfields{display:flex; flex-direction:column; gap:10px}
+  .jfields label{display:block; font-size:11.5px; font-weight:700; color:var(--ink-soft); letter-spacing:.2px}
+  .jfields input,.jfields textarea{
+    width:100%; margin-top:4px; padding:9px 12px; border:1px solid var(--line); border-radius:12px;
+    background:#fff; font:inherit; font-size:13.5px; line-height:1.45; color:var(--ink);
+    resize:vertical; transition:.15s;
+  }
+  .jfields textarea{min-height:66px}
+  .jfields input:focus,.jfields textarea:focus{outline:none; border-color:var(--sage-deep); box-shadow:0 0 0 3px rgba(123,138,124,.15)}
 
-  @media (max-width:680px){
-    .hero{padding:44px 18px 110px}
-    .stats{grid-template-columns:1fr;justify-items:center;text-align:center}
-    .chips3{width:100%} .tools{justify-content:center}
-    .day{grid-template-columns:1fr;gap:10px;padding:16px}
-    .date{flex-direction:row;gap:8px;justify-content:flex-start;padding:8px 14px}
-    .dnum{font-size:22px} .dmon{margin:0} .dname{margin:0 0 0 auto}
-    .reads,.fields,.how{grid-template-columns:1fr}
-    .read.sun{padding:10px 2px 14px;border-right:0;border-bottom:1px solid var(--hair)}
-    .read.night{padding:14px 2px 6px}
+  /* ---------- GOALS (TARGET CARD) ---------- */
+  .goal-list{display:flex; flex-direction:column; gap:14px}
+  .goal-top{display:flex; align-items:center; justify-content:space-between; font-size:13px; color:var(--ink); margin-bottom:6px}
+  .goal-bar{display:flex; align-items:center; gap:10px}
+  .track{flex:1; height:7px; background:#e2dad3; border-radius:99px; overflow:hidden}
+  .fill{height:100%; background:var(--sage-deep); border-radius:99px; width:0; transition:width .4s}
+  .goal-pct{font-size:12px; font-weight:700; color:var(--ink-soft); min-width:34px; text-align:right}
+
+  /* ---------- MONTH LIST (COLLAPSIBLE) ---------- */
+  .all-wrap{margin-top:20px; border-top:1px solid var(--line); padding-top:16px}
+  .all-wrap details summary{
+    cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between;
+    font-size:13px; font-weight:700; color:var(--ink-soft); padding:6px 4px;
+  }
+  .all-wrap details summary::-webkit-details-marker{display:none}
+  .mlist{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:8px; margin-top:12px}
+  .mrow{
+    display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px;
+    background:var(--blush); border:1px solid transparent; cursor:pointer; text-align:left; font:inherit; color:var(--ink);
+  }
+  .mrow:hover{border-color:var(--rose-deep)}
+  .mrow.active{background:var(--rose)}
+  .mrow .md{font-weight:700; min-width:26px; font-size:14px}
+  .mrow .mr{font-size:12px; color:var(--ink-soft); line-height:1.35; flex:1}
+  .mrow .ms{font-size:11px; font-weight:700; color:var(--sage-deep)}
+
+  /* ---------- FOOTER & TOAST ---------- */
+  footer{
+    max-width:940px; margin:18px auto 0; text-align:center;
+    font-size:12px; color:var(--muted); line-height:1.7; padding:0 12px;
+  }
+  footer a{color:var(--ink-soft)}
+  .toast{
+    position:fixed; left:50%; bottom:22px; transform:translate(-50%,26px); opacity:0;
+    background:var(--ink); color:#fff; padding:9px 18px; border-radius:99px;
+    font-size:12.5px; font-weight:600; transition:.22s; z-index:50; pointer-events:none;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:740px){
+    body{padding:12px 10px 36px}
+    .shell{padding:18px 16px 22px; border-radius:22px}
+    .bento{grid-template-columns:1fr; gap:14px}
+    .col{gap:14px}
+    .widget{padding:16px}
+    .icbtn span{display:none}
+    .icbtn{padding:8px}
   }
   @media print{
-    .hero{padding:24px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .wrap{margin-top:16px} .tools,.months,.namebox,.toast,#todayWrap{display:none}
-    .day{break-inside:avoid;box-shadow:none} .jr:not([open]){display:none}
+    body{background:#fff; padding:0}
+    .shell{box-shadow:none; border:0; padding:0}
+    .actions,.nav-day,.toast,.cal-legend{display:none}
+    .bento{grid-template-columns:1fr 1fr}
+    .widget{-webkit-print-color-adjust:exact; print-color-adjust:exact}
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="sunorb"></div>
-  <span class="tag">Rencana Baca Alkitab · 2027</span>
-  <h1>Setahun <em>Bersama</em> Firman</h1>
-  <div class="subline">Pagi untuk saat teduh &nbsp;·&nbsp; Malam sebelum tidur</div>
-  <p class="verse">“Firman-Mu itu pelita bagi kakiku dan terang bagi jalanku.”<span>MAZMUR 119:105</span></p>
-  <label class="namebox"><span>Jurnal milik</span> <input id="nama" placeholder="tulis namamu…" maxlength="30"></label>
-</header>
-
-<main class="wrap">
-  <section class="card stats">
-    <div class="ring">
-      <svg width="118" height="118"><circle cx="59" cy="59" r="50" fill="none" stroke="#f1e9dc" stroke-width="12"/>
-        <circle id="ringFg" cx="59" cy="59" r="50" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition:stroke-dashoffset .6s"/>
-        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f2a33c"/><stop offset="1" stop-color="#3c9a68"/></linearGradient></defs></svg>
-      <div class="pct"><b id="pct">0%</b><small>selesai</small></div>
-    </div>
-    <div>
-      <div class="chips3">
-        <div class="stat"><b id="sPasal">0</b><small>dari 1.189 pasal</small></div>
-        <div class="stat"><b id="sStreak">0</b><small>hari beruntun</small></div>
-        <div class="stat"><b id="sJurnal">0</b><small>jurnal ditulis</small></div>
-      </div>
-      <div class="tools">
-        <button class="btn" onclick="exportTxt()">Unduh jurnal</button>
-        <button class="btn" onclick="exportJson()">Backup</button>
-        <button class="btn" onclick="document.getElementById('imp').click()">Pulihkan</button>
-        <button class="btn" onclick="window.print()">Cetak</button>
-        <input type="file" id="imp" accept=".json" hidden onchange="importJson(this.files[0])">
+<div class="shell">
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="bento-ic" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="brand-txt">
+        <h1>Setahun Bersama Firman</h1>
+        <label class="owner">Jurnal milik <input id="nama" placeholder="tulis namamu…" maxlength="28"></label>
       </div>
     </div>
-  </section>
+    <div class="actions">
+      <button class="icbtn" onclick="exportTxt()" title="Unduh semua jurnal (.txt)">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+        <span>Unduh jurnal</span>
+      </button>
+      <button class="icbtn" onclick="exportJson()" title="Backup data">
+        <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+        <span>Backup</span>
+      </button>
+      <button class="icbtn" onclick="document.getElementById('imp').click()" title="Pulihkan backup">
+        <svg viewBox="0 0 24 24"><path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg>
+        <span>Pulihkan</span>
+      </button>
+      <button class="icbtn" onclick="window.print()" title="Cetak">
+        <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>Cetak</span>
+      </button>
+      <input type="file" id="imp" accept=".json" hidden onchange="importJson(this.files[0])">
+    </div>
+  </header>
 
-  <div id="todayWrap">
-    <div class="sec"><h2 id="todayTitle">Hari Ini</h2><span id="todaySub"></span></div>
-    <div id="today"></div>
+  <div class="strip">
+    <em>“Firman-Mu itu pelita bagi kakiku dan terang bagi jalanku.” — Mazmur 119:105</em>
+    <span class="badge" id="countBadge">2027 · 365 hari</span>
   </div>
 
-  <div class="sec"><h2>Kalender Bacaan</h2><span>365 hari · 66 kitab</span></div>
-  <nav class="months" id="months"></nav>
-  <div id="list"></div>
+  <!-- BENTO DASHBOARD -->
+  <div class="bento">
+    <!-- LEFT COLUMN -->
+    <div class="col">
+      <!-- BACAAN (TO-DO STYLE) -->
+      <section class="widget w-blush">
+        <div class="whead">
+          <div class="wtitle">
+            <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><rect x="3" y="4.5" width="3" height="3" rx=".7"/><rect x="3" y="10.5" width="3" height="3" rx=".7"/><rect x="3" y="16.5" width="3" height="3" rx=".7"/></svg>
+            <div>
+              <b>Bacaan Hari Ini</b>
+              <small id="selDateSub">1 Januari 2027 · Hari 1</small>
+            </div>
+          </div>
+          <div class="nav-day">
+            <button class="mini-btn" onclick="stepDay(-1)" title="Hari sebelumnya">‹</button>
+            <button class="mini-btn txt" id="btnToday" onclick="goToday()">Hari ini</button>
+            <button class="mini-btn" onclick="stepDay(1)" title="Hari berikutnya">›</button>
+          </div>
+        </div>
+        <div class="todo-list" id="todoList"></div>
+        <div class="day-foot">
+          <span id="dayStatus">0 dari 2 bacaan selesai</span>
+          <span>Buka di YouVersion (TB)</span>
+        </div>
+      </section>
 
-  <div class="sec"><h2>Cara Pakai</h2></div>
-  <div class="how">
-    <div class="card"><div class="num n1">01</div><h3>Pagi: Saat Teduh</h3><p>Hari Senin–Jumat 1 pasal Perjanjian Baru, Sabtu–Minggu Mazmur &amp; Amsal. Tekan <b>Baca →</b>, renungkan pelan-pelan, lalu tulis jurnalnya.</p></div>
-    <div class="card"><div class="num n2">02</div><h3>Malam: Baca Saja</h3><p>Sekitar 2 pasal Perjanjian Lama, urut sesuai alur cerita. Cukup dibaca sebelum tidur, tanpa perlu menulis.</p></div>
-    <div class="card"><div class="num n3">03</div><h3>Ketinggalan? Santai</h3><p>Lanjut dari tanggal hari ini, kejar pelan-pelan di akhir pekan. 31 Desember pagi sengaja dikosongkan untuk itu.</p></div>
+      <!-- PROGRES (HABITS SAGE CARD) -->
+      <section class="widget w-sage">
+        <div class="whead">
+          <div class="wtitle">
+            <svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <div>
+              <b>Progres</b>
+              <small>Kebiasaan Harian</small>
+            </div>
+          </div>
+        </div>
+        <div class="habit-list">
+          <div class="habit h1">
+            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <div><b>Pasal Dibaca</b><small id="hPasal">0 / 1.189 pasal</small></div>
+          </div>
+          <div class="habit h2">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <div><b>Hari Beruntun</b><small id="hStreak">0 hari berturut-turut</small></div>
+          </div>
+          <div class="habit h3">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <div><b>Jurnal Pagi</b><small id="hJurnal">0 / 365 hari ditulis</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TARGET (GOALS CARD) -->
+      <section class="widget w-sand">
+        <div class="whead">
+          <div class="wtitle">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+            <div>
+              <b>Target</b>
+              <small>Bulan Ini &amp; Setahun</small>
+            </div>
+          </div>
+        </div>
+        <div class="goal-list">
+          <div>
+            <div class="goal-top"><span id="gMonthLbl">→ Target bulan Januari</span></div>
+            <div class="goal-bar"><div class="track"><div class="fill" id="gMonthBar"></div></div><span class="goal-pct" id="gMonthPct">0%</span></div>
+          </div>
+          <div>
+            <div class="goal-top"><span>→ Khatam Alkitab 2027</span></div>
+            <div class="goal-bar"><div class="track"><div class="fill" id="gYearBar"></div></div><span class="goal-pct" id="gYearPct">0%</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col">
+      <!-- KALENDER (DUSTY ROSE CARD) -->
+      <section class="widget w-rose">
+        <div class="whead">
+          <div class="wtitle">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <div>
+              <b>Kalender</b>
+              <small id="calMonthTitle">Januari 2027</small>
+            </div>
+          </div>
+          <div class="nav-day">
+            <button class="mini-btn" onclick="stepMonth(-1)" title="Bulan sebelumnya">‹</button>
+            <button class="mini-btn" onclick="stepMonth(1)" title="Bulan berikutnya">›</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span><i style="background:var(--sage-deep)"></i>Lengkap</span>
+          <span><i style="background:#b8946e"></i>Sebagian</span>
+          <span><i style="background:var(--rose-deep)"></i>Dipilih</span>
+        </div>
+      </section>
+
+      <!-- JURNAL PAGI (NOTES CARD) -->
+      <section class="widget w-ivory">
+        <div class="whead">
+          <div class="wtitle">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            <div>
+              <b>Jurnal Pagi</b>
+              <small id="jDateSub">1 Januari 2027</small>
+            </div>
+          </div>
+          <span class="saved-tag" id="savedTag">Tersimpan</span>
+        </div>
+        <div class="jfields" id="jFields"></div>
+      </section>
+    </div>
   </div>
-</main>
+
+  <!-- DAFTAR LENGKAP BULAN INI -->
+  <div class="all-wrap">
+    <details id="allDet">
+      <summary><span id="allTitle">Lihat semua bacaan bulan Januari</span><span>▾</span></summary>
+      <div class="mlist" id="monthList"></div>
+    </details>
+  </div>
+</div>
 
 <footer>
-  <div class="serif">“Tak berkesudahan kasih setia TUHAN… selalu baru tiap pagi.” (Ratapan 3:22-23)</div>
-  <p>Semua centang &amp; jurnal tersimpan <b>hanya di perangkatmu sendiri</b>, tidak dikirim ke mana-mana.<br>
-  Silakan bagikan ke teman. Setiap orang punya catatannya masing-masing. Jangan lupa Backup secara berkala ya.<br>
-  Teks Alkitab Terjemahan Baru © Lembaga Alkitab Indonesia, dibuka melalui <a href="https://alkitab.sabda.org" target="_blank" rel="noopener" style="color:inherit">Alkitab SABDA</a>.</p>
+  Semua centang &amp; jurnal tersimpan <b>hanya di perangkatmu sendiri</b>, tidak dikirim ke mana-mana. Silakan bagikan ke teman — setiap orang punya catatannya masing-masing.<br>
+  Teks Alkitab Terjemahan Baru © Lembaga Alkitab Indonesia, dibuka melalui <a href="https://www.bible.com/id" target="_blank" rel="noopener">YouVersion (Bible.com)</a>.
 </footer>
 <div class="toast" id="toast">Tersimpan</div>
 
@@ -234,146 +450,258 @@ const DATA = [{"hari_ke": 1, "tanggal": "1 Januari 2027", "hari": "Jumat", "bula
 const KEY = "baca-alkitab-2027", JKEY = "jurnal-alkitab-2027", NKEY = "nama-alkitab-2027";
 const load = k => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch { return {}; } };
 const state = load(KEY), jurnal = load(JKEY);
+
 const FIELDS = [
-  ["ayat", "Ayat yang paling berkesan", "input", "contoh: Lukas 1:37", "full"],
-  ["dapat", "Apa yang aku dapat", "textarea", "Apa yang Tuhan ajarkan lewat bacaan ini?", ""],
-  ["lakukan", "Apa yang akan aku lakukan", "textarea", "Langkah nyata hari ini…", ""],
-  ["doa", "Doa & ucapan syukur", "textarea", "Tuhan, terima kasih…", "full"],
+  ["ayat", "Ayat yang paling berkesan", "input", "contoh: Lukas 1:37"],
+  ["dapat", "Apa yang aku dapat", "textarea", "Apa yang Tuhan ajarkan lewat bacaan ini?"],
+  ["lakukan", "Apa yang akan aku lakukan", "textarea", "Langkah nyata hari ini…"],
+  ["doa", "Doa & ucapan syukur", "textarea", "Tuhan, terima kasih…"],
 ];
+
+// USFM 3-letter codes for YouVersion TB (version 306)
+const USFM = {
+  "Kejadian":"GEN","Keluaran":"EXO","Imamat":"LEV","Bilangan":"NUM","Ulangan":"DEU",
+  "Yosua":"JOS","Hakim-hakim":"JDG","Rut":"RUT","1 Samuel":"1SA","2 Samuel":"2SA",
+  "1 Raja-raja":"1KI","2 Raja-raja":"2KI","1 Tawarikh":"1CH","2 Tawarikh":"2CH",
+  "Ezra":"EZR","Nehemia":"NEH","Ester":"EST","Ayub":"JOB","Mazmur":"PSA","Amsal":"PRO",
+  "Pengkhotbah":"ECC","Kidung Agung":"SNG","Yesaya":"ISA","Yeremia":"JER","Ratapan":"LAM",
+  "Yehezkiel":"EZK","Daniel":"DAN","Hosea":"HOS","Yoel":"JOL","Amos":"AMO","Obaja":"OBA",
+  "Yunus":"JON","Mikha":"MIC","Nahum":"NAM","Habakuk":"HAB","Zefanya":"ZEP","Hagai":"HAG",
+  "Zakharia":"ZEC","Maleakhi":"MAL",
+  "Matius":"MAT","Markus":"MRK","Lukas":"LUK","Yohanes":"JHN","Kisah Para Rasul":"ACT",
+  "Roma":"ROM","1 Korintus":"1CO","2 Korintus":"2CO","Galatia":"GAL","Efesus":"EPH",
+  "Filipi":"PHP","Kolose":"COL","1 Tesalonika":"1TH","2 Tesalonika":"2TH",
+  "1 Timotius":"1TI","2 Timotius":"2TI","Titus":"TIT","Filemon":"PHM","Ibrani":"HEB",
+  "Yakobus":"JAS","1 Petrus":"1PE","2 Petrus":"2PE","1 Yohanes":"1JN","2 Yohanes":"2JN",
+  "3 Yohanes":"3JN","Yudas":"JUD","Wahyu":"REV"
+};
+
+function yvLinks(txt) {
+  if (txt.startsWith("Hari bebas")) return [];
+  const parts = txt.split("; ");
+  return parts.map(p => {
+    const m = p.match(/^(.+?)\s+(\d+)(?:-\d+)?$/);
+    const book = m ? m[1] : p;
+    const ch = m ? m[2] : "1";
+    const code = USFM[book] || "GEN";
+    const label = parts.length > 1 ? book + (m ? " " + m[2] : "") : "Baca";
+    return { url: `https://www.bible.com/id/bible/306/${code}.${ch}.TB`, label };
+  });
+}
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $ = id => document.getElementById(id);
 const isFilled = i => { const j = jurnal[i]; return !!j && FIELDS.some(([k]) => (j[k] || "").trim()); };
 const chCount = s => s.startsWith("Hari bebas") ? 0 : s.split("; ").reduce((n, p) => {
   const m = p.match(/(\d+)-(\d+)$/); return n + (m ? m[2] - m[1] + 1 : 1); }, 0);
 
-// hari ini
 const now = new Date(), Y = now.getFullYear();
 const todayIdx = Y < 2027 ? -1 : Y > 2027 ? 364 :
   Math.round((Date.UTC(2027, now.getMonth(), now.getDate()) - Date.UTC(2027, 0, 1)) / 864e5);
 
-// bulan
-const MONTHS = []; DATA.forEach((r, i) => { const l = MONTHS[MONTHS.length - 1];
-  if (!l || l.name !== r.bulan) MONTHS.push({ name: r.bulan, start: i, end: i }); else l.end = i; });
+// Group by month
+const MONTHS = [];
+DATA.forEach((r, i) => {
+  const l = MONTHS[MONTHS.length - 1];
+  if (!l || l.name !== r.bulan) MONTHS.push({ name: r.bulan, start: i, end: i, idx: MONTHS.length });
+  else l.end = i;
+});
 
-const SINGLE = ["Obaja", "Filemon", "2 Yohanes", "3 Yohanes", "Yudas"];
-const sabda = s => "https://alkitab.sabda.org/passage.php?passage=" +
-  encodeURIComponent(s.split("; ").map(p => SINGLE.includes(p) ? p + " 1" : p).join("; "));
+let selIdx = Math.max(todayIdx, 0);
+let curMonth = MONTHS.findIndex(m => selIdx >= m.start && selIdx <= m.end);
+
+if (todayIdx < 0) {
+  const days = Math.round((Date.UTC(2027, 0, 1) - Date.UTC(Y, now.getMonth(), now.getDate())) / 864e5);
+  $("countBadge").textContent = `Mulai ${days} hari lagi · 1 Jan 2027`;
+} else {
+  $("countBadge").textContent = `Hari ke-${todayIdx + 1} dari 365`;
+}
+
 const CHECK = `<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>`;
-function summaryHTML(i) {
-  return isFilled(i) ? `<span class="dot ok"></span>Jurnal pagi sudah ditulis` : `Tulis jurnal pagi →`;
-}
-function readHTML(i, t, txt) {
-  const k = i + t, sun = t === "p";
-  return `<label class="read ${sun ? "sun" : "night"}"><input type="checkbox" data-k="${k}" ${state[k] ? "checked" : ""}>
-    <span class="tick">${CHECK}</span><span class="rtxt"><small><span class="dot"></span>${sun ? "pagi, saat teduh" : "malam, sebelum tidur"}</small><b>${txt}</b></span>${
-    txt.startsWith("Hari bebas") ? "" : `<a class="baca" href="${sabda(txt)}" target="_blank" rel="noopener" title="Buka teks TB di Alkitab SABDA">Baca →</a>`}</label>`;
-}
-function dayHTML(i, open) {
-  const r = DATA[i], [tgl, bln] = r.tanggal.split(" "), j = jurnal[i] || {};
-  const done = state[i + "p"] && state[i + "m"];
-  return `<article class="card day ${i === todayIdx ? "is-today" : ""} ${done ? "done" : ""}" data-day="${i}">
-    <div class="date"><span class="dnum">${tgl}</span><span class="dmon">${bln.slice(0, 3)}</span><span class="dname">${r.hari} · H${r.hari_ke}</span></div>
-    <div class="reads">${readHTML(i, "p", r.pagi)}${readHTML(i, "m", r.malam)}</div>
-    <details class="jr" data-i="${i}" ${open ? "open" : ""}><summary class="${isFilled(i) ? "filled" : ""}">${summaryHTML(i)}</summary>
-      <div class="fields">${FIELDS.map(([k, t, tag, ph, cls]) => `<label class="${cls}">${t}${tag === "input"
-        ? `<input data-f="${k}" placeholder="${ph}" value="${esc(j[k] || "")}">`
-        : `<textarea data-f="${k}" placeholder="${ph}">${esc(j[k] || "")}</textarea>`}</label>`).join("")}</div>
-    </details></article>`;
+
+function renderDay() {
+  const r = DATA[selIdx];
+  $("selDateSub").textContent = `${r.hari}, ${r.tanggal} · Hari ${r.hari_ke}`;
+  $("jDateSub").textContent = `${r.hari}, ${r.tanggal}`;
+
+  const items = [
+    { t: "p", title: r.pagi, sub: "Pagi · Saat teduh (ditulis di jurnal)" },
+    { t: "m", title: r.malam, sub: "Malam · Dibaca sebelum tidur" }
+  ];
+
+  $("todoList").innerHTML = items.map(it => {
+    const k = selIdx + it.t;
+    const links = yvLinks(it.title);
+    return `<div class="todo">
+      <label class="todo-chk">
+        <input type="checkbox" data-k="${k}" ${state[k] ? "checked" : ""}>
+        <span class="box">${CHECK}</span>
+        <span class="todo-txt"><b>${it.title}</b><small>${it.sub}</small></span>
+      </label>
+      <div class="yv-wrap">${links.map(l => `<a class="yv" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</div>
+    </div>`;
+  }).join("");
+
+  const doneCount = (state[selIdx + "p"] ? 1 : 0) + (state[selIdx + "m"] ? 1 : 0);
+  $("dayStatus").textContent = doneCount === 2 ? "Bacaan hari ini lengkap" : `${doneCount} dari 2 bacaan selesai`;
+
+  const j = jurnal[selIdx] || {};
+  $("jFields").innerHTML = FIELDS.map(([k, lbl, tag, ph]) => `<label>${lbl}${tag === "input"
+    ? `<input data-f="${k}" placeholder="${ph}" value="${esc(j[k] || "")}">`
+    : `<textarea data-f="${k}" placeholder="${ph}">${esc(j[k] || "")}</textarea>`}</label>`).join("");
 }
 
-let curMonth = 0;
-function renderMonths() {
-  $("months").innerHTML = MONTHS.map((m, n) => {
-    let d = 0; for (let i = m.start; i <= m.end; i++) d += (state[i + "p"] ? 1 : 0) + (state[i + "m"] ? 1 : 0);
-    const p = d / ((m.end - m.start + 1) * 2) * 100;
-    return `<button class="mchip ${n === curMonth ? "active" : ""}" data-m="${n}">${m.name.slice(0, 3)}<i style="--p:${p}%"></i></button>`;
-  }).join("");
-}
-function renderMonth(n) {
-  curMonth = n; const m = MONTHS[n]; let h = "";
-  for (let i = m.start; i <= m.end; i++) h += dayHTML(i, false);
-  $("list").innerHTML = h; renderMonths();
-}
-function renderToday() {
-  const i = Math.max(todayIdx, 0);
-  if (todayIdx < 0) {
-    const days = Math.round((Date.UTC(2027, 0, 1) - Date.UTC(Y, now.getMonth(), now.getDate())) / 864e5);
-    $("todayTitle").textContent = "Segera Dimulai";
-    $("todaySub").textContent = "Intip hari pertama";
-    $("today").innerHTML = `<div class="count">Perjalanan dimulai <b>1 Januari 2027</b> — tinggal <b>${days}</b> hari lagi.</div>` + dayHTML(0, false);
-  } else {
-    $("todayTitle").textContent = "Bacaan Hari Ini";
-    $("todaySub").textContent = `Hari ke-${i + 1} dari 365`;
-    $("today").innerHTML = dayHTML(i, true);
+function renderCalendar() {
+  const m = MONTHS[curMonth];
+  $("calMonthTitle").textContent = `${m.name} 2027`;
+  $("allTitle").textContent = `Lihat semua bacaan bulan ${m.name}`;
+
+  const dows = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+  let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+
+  const firstDow = new Date(Date.UTC(2027, curMonth, 1)).getUTCDay();
+  for (let b = 0; b < firstDow; b++) html += `<div></div>`;
+
+  for (let i = m.start; i <= m.end; i++) {
+    const dayNum = i - m.start + 1;
+    const p = !!state[i + "p"], ml = !!state[i + "m"];
+    const pip = p && ml ? `<span class="pip full"></span>` : (p || ml ? `<span class="pip half"></span>` : "");
+    const cls = ["cal-day", i === selIdx ? "selected" : "", i === todayIdx ? "is-today" : ""].join(" ");
+    html += `<button class="${cls}" data-pick="${i}">${dayNum}${pip}</button>`;
   }
+  $("calGrid").innerHTML = html;
+
+  // Render collapsible full month list
+  let lh = "";
+  for (let i = m.start; i <= m.end; i++) {
+    const r = DATA[i], dn = (state[i + "p"] ? 1 : 0) + (state[i + "m"] ? 1 : 0);
+    lh += `<button class="mrow ${i === selIdx ? "active" : ""}" data-pick="${i}">
+      <span class="md">${i - m.start + 1}</span>
+      <span class="mr"><b>${r.pagi}</b><br>${r.malam}</span>
+      <span class="ms">${dn === 2 ? "2/2" : dn === 1 ? "1/2" : ""}</span>
+    </button>`;
+  }
+  $("monthList").innerHTML = lh;
 }
 
 function updateStats() {
-  let ch = 0; for (const k in state) { const i = parseInt(k); ch += chCount(k.endsWith("p") ? DATA[i].pagi : DATA[i].malam); }
-  const p = ch / 1189;
-  $("ringFg").style.strokeDashoffset = 314.16 * (1 - p);
-  $("pct").textContent = (p * 100 < 10 && p > 0 ? (p * 100).toFixed(1) : Math.round(p * 100)) + "%";
-  $("sPasal").textContent = ch.toLocaleString("id-ID");
+  let ch = 0;
+  for (const k in state) {
+    const i = parseInt(k);
+    ch += chCount(k.endsWith("p") ? DATA[i].pagi : DATA[i].malam);
+  }
+  $("hPasal").textContent = `${ch.toLocaleString("id-ID")} / 1.189 pasal`;
+
   let s = 0, d = todayIdx < 0 ? -1 : todayIdx;
   if (d >= 0 && !state[d + "p"] && !state[d + "m"]) d--;
   while (d >= 0 && (state[d + "p"] || state[d + "m"])) { s++; d--; }
-  $("sStreak").textContent = s;
-  $("sJurnal").textContent = Object.keys(jurnal).length;
+  $("hStreak").textContent = `${s} hari berturut-turut`;
+  $("hJurnal").textContent = `${Object.keys(jurnal).length} / 365 hari ditulis`;
+
+  // Goals
+  const m = MONTHS[curMonth];
+  let md = 0, mt = (m.end - m.start + 1) * 2;
+  for (let i = m.start; i <= m.end; i++) md += (state[i + "p"] ? 1 : 0) + (state[i + "m"] ? 1 : 0);
+  const mp = Math.round(md / mt * 100);
+  const yp = ch > 0 && ch / 1189 < 0.01 ? 1 : Math.round(ch / 1189 * 100);
+
+  $("gMonthLbl").textContent = `→ Target bulan ${m.name}`;
+  $("gMonthBar").style.width = mp + "%";
+  $("gMonthPct").textContent = mp + "%";
+  $("gYearBar").style.width = (ch / 1189 * 100) + "%";
+  $("gYearPct").textContent = yp + "%";
 }
 
-let tt; function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1400); }
+function selectDay(i) {
+  selIdx = Math.max(0, Math.min(364, i));
+  curMonth = MONTHS.findIndex(m => selIdx >= m.start && selIdx <= m.end);
+  renderDay(); renderCalendar(); updateStats();
+}
+function stepDay(delta) { selectDay(selIdx + delta); }
+function goToday() { selectDay(Math.max(todayIdx, 0)); }
+function stepMonth(delta) {
+  curMonth = (curMonth + delta + 12) % 12;
+  renderCalendar(); updateStats();
+}
 
-// events
+let tt;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1400);
+}
+
+// Events
 document.addEventListener("change", e => {
   const k = e.target.dataset.k; if (!k) return;
   if (e.target.checked) state[k] = 1; else delete state[k];
   localStorage.setItem(KEY, JSON.stringify(state));
-  document.querySelectorAll(`[data-k="${k}"]`).forEach(el => el.checked = e.target.checked);
-  const i = parseInt(k), done = state[i + "p"] && state[i + "m"];
-  document.querySelectorAll(`[data-day="${i}"]`).forEach(el => el.classList.toggle("done", !!done));
+  const done = state[selIdx + "p"] && state[selIdx + "m"];
   if (e.target.checked) toast(done ? "Bacaan hari ini lengkap" : "Sudah dibaca");
-  updateStats(); renderMonths();
+  renderDay(); renderCalendar(); updateStats();
 });
+
 let st;
-document.addEventListener("input", e => {
+$("jFields").addEventListener("input", e => {
   const f = e.target.dataset.f; if (!f) return;
-  const i = e.target.closest("details").dataset.i, v = e.target.value;
-  jurnal[i] = jurnal[i] || {}; jurnal[i][f] = v; if (!isFilled(i)) delete jurnal[i];
+  jurnal[selIdx] = jurnal[selIdx] || {};
+  jurnal[selIdx][f] = e.target.value;
+  if (!isFilled(selIdx)) delete jurnal[selIdx];
   localStorage.setItem(JKEY, JSON.stringify(jurnal));
-  document.querySelectorAll(`details[data-i="${i}"] [data-f="${f}"]`).forEach(el => { if (el !== e.target) el.value = v; });
-  clearTimeout(st); st = setTimeout(() => {
-    document.querySelectorAll(`details[data-i="${i}"] summary`).forEach(s => { s.innerHTML = summaryHTML(i); s.classList.toggle("filled", isFilled(i)); });
-    updateStats(); toast("Jurnal tersimpan");
-  }, 800);
+  clearTimeout(st);
+  st = setTimeout(() => {
+    updateStats();
+    const tag = $("savedTag"); tag.classList.add("show");
+    setTimeout(() => tag.classList.remove("show"), 1400);
+  }, 500);
 });
-$("months").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return;
-  renderMonth(+b.dataset.m); $("months").scrollIntoView({ behavior: "smooth" }); });
-const nama = $("nama"); nama.value = localStorage.getItem(NKEY) || "";
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pick]");
+  if (!b) return;
+  selectDay(+b.dataset.pick);
+  if (b.classList.contains("mrow")) window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+const nama = $("nama");
+nama.value = localStorage.getItem(NKEY) || "";
 nama.addEventListener("input", () => localStorage.setItem(NKEY, nama.value));
 
-// export / import
-function download(name, text, type) { const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); }
+// Export / Import
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; a.click();
+}
 function exportTxt() {
   const ids = Object.keys(jurnal).map(Number).sort((a, b) => a - b);
   if (!ids.length) return alert("Belum ada jurnal yang ditulis.");
   const head = `JURNAL SAAT TEDUH 2027${nama.value ? " · " + nama.value : ""}\nSetahun Bersama Firman\n\n`;
-  const body = ids.map(i => { const r = DATA[i], j = jurnal[i];
+  const body = ids.map(i => {
+    const r = DATA[i], j = jurnal[i];
     return `━━━ ${r.hari}, ${r.tanggal} (Hari ${r.hari_ke}) ━━━\nBacaan pagi : ${r.pagi}\nBacaan malam: ${r.malam}\n\n` +
-      FIELDS.map(([k, t]) => `${t}\n${(j[k] || "").trim() || "-"}`).join("\n\n") + "\n"; }).join("\n");
+      FIELDS.map(([k, t]) => `${t}\n${(j[k] || "").trim() || "-"}`).join("\n\n") + "\n";
+  }).join("\n");
   download("jurnal-saat-teduh-2027.txt", head + body, "text/plain;charset=utf-8");
 }
-function exportJson() { download(`backup-alkitab-2027-${new Date().toISOString().slice(0, 10)}.json`,
-  JSON.stringify({ nama: nama.value, centang: state, jurnal }, null, 1), "application/json"); toast("Backup diunduh"); }
-function importJson(file) { if (!file) return; file.text().then(t => { const d = JSON.parse(t);
-  if (!confirm("Pulihkan backup? Data di perangkat ini akan diganti dengan isi backup.")) return;
-  localStorage.setItem(KEY, JSON.stringify(d.centang || {})); localStorage.setItem(JKEY, JSON.stringify(d.jurnal || {}));
-  if (d.nama) localStorage.setItem(NKEY, d.nama); location.reload(); }).catch(() => alert("File backup tidak valid.")); }
+function exportJson() {
+  download(`backup-alkitab-2027-${new Date().toISOString().slice(0, 10)}.json`,
+    JSON.stringify({ nama: nama.value, centang: state, jurnal }, null, 1), "application/json");
+  toast("Backup diunduh");
+}
+function importJson(file) {
+  if (!file) return;
+  file.text().then(t => {
+    const d = JSON.parse(t);
+    if (!confirm("Pulihkan backup? Data di perangkat ini akan diganti dengan isi backup.")) return;
+    localStorage.setItem(KEY, JSON.stringify(d.centang || {}));
+    localStorage.setItem(JKEY, JSON.stringify(d.jurnal || {}));
+    if (d.nama) localStorage.setItem(NKEY, d.nama);
+    location.reload();
+  }).catch(() => alert("File backup tidak valid."));
+}
 
-// init
-renderToday();
-renderMonth(todayIdx < 0 ? 0 : MONTHS.findIndex(m => todayIdx >= m.start && todayIdx <= m.end));
-updateStats();
+// Init
+renderDay(); renderCalendar(); updateStats();
 </script>
 </body>
 </html>
