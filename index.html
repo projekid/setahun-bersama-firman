@@ -30,11 +30,13 @@
       radial-gradient(2px 2px at 82% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 48%,#fff,transparent),
       radial-gradient(1.5px 1.5px at 70% 12%,#fff,transparent),radial-gradient(2px 2px at 76% 64%,#fff,transparent),
       radial-gradient(1px 1px at 94% 74%,#fff,transparent),radial-gradient(1.5px 1.5px at 62% 30%,#fff,transparent)}
-  .sunorb{position:absolute;width:260px;height:260px;border-radius:50%;left:-70px;top:-70px;
+  .sunorb{position:absolute;width:220px;height:220px;border-radius:50%;left:-90px;top:-90px;opacity:.55;
     background:radial-gradient(circle,#fff6d6 0%,rgba(255,226,150,.6) 35%,transparent 70%)}
   .hero .tag{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);
     font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
-  .hero h1{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:clamp(36px,7vw,62px);line-height:1.05;margin:16px 0 10px;text-shadow:0 2px 20px rgba(80,30,60,.25)}
+  .hero h1{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:clamp(36px,7vw,62px);line-height:1.05;margin:16px 0 10px;
+    text-shadow:0 1px 2px rgba(110,40,50,.45),0 3px 18px rgba(110,40,60,.45)}
+  .hero .tag,.hero > div,.verse{text-shadow:0 1px 8px rgba(110,40,60,.3)}
   .hero h1 em{font-weight:500}
   .verse{max-width:520px;margin:18px auto 0;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:18px;line-height:1.5;opacity:.95}
   .verse span{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-style:normal;font-size:12px;letter-spacing:1px;margin-top:6px;opacity:.85}
@@ -99,6 +101,9 @@
   .rtxt small{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
   .sun .rtxt small{color:#c47a14} .night .rtxt small{color:var(--night)}
   .rtxt b{display:block;font-size:15px;margin-top:2px;line-height:1.35}
+  .rtxt{flex:1;min-width:0}
+  .baca{flex:none;text-decoration:none;font-size:12px;font-weight:700;padding:7px 11px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink);white-space:nowrap;transition:.15s}
+  .sun .baca:hover{border-color:var(--sun);color:#c47a14} .night .baca:hover{border-color:var(--night);color:var(--night)}
   .read input:checked ~ .rtxt b{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
 
   /* journal */
@@ -195,7 +200,7 @@
 
   <div class="sec"><h2>Cara Pakai</h2></div>
   <div class="how">
-    <div class="card"><div class="ic">☀️</div><h3>Pagi: Saat Teduh</h3><p>Hari Senin–Jumat 1 pasal Perjanjian Baru, Sabtu–Minggu Mazmur & Amsal. Baca pelan-pelan, lalu tulis jurnalnya.</p></div>
+    <div class="card"><div class="ic">☀️</div><h3>Pagi: Saat Teduh</h3><p>Hari Senin–Jumat 1 pasal Perjanjian Baru, Sabtu–Minggu Mazmur & Amsal. Tekan <b>📖 Baca</b>, baca pelan-pelan, lalu tulis jurnalnya.</p></div>
     <div class="card"><div class="ic">🌙</div><h3>Malam: Baca Saja</h3><p>Sekitar 2 pasal Perjanjian Lama, urut sesuai alur cerita. Cukup dibaca, tanpa perlu menulis.</p></div>
     <div class="card"><div class="ic">💛</div><h3>Ketinggalan? Santai</h3><p>Lanjut dari tanggal hari ini, kejar pelan-pelan di akhir pekan. 31 Desember pagi sengaja dikosongkan untuk itu.</p></div>
   </div>
@@ -204,7 +209,8 @@
 <footer>
   <div class="serif">“Tak berkesudahan kasih setia TUHAN… selalu baru tiap pagi.” (Ratapan 3:22-23)</div>
   <p>🔒 Semua centang & jurnal tersimpan <b>hanya di perangkatmu sendiri</b>, tidak dikirim ke mana-mana.<br>
-  Silakan bagikan file ini ke teman. Setiap orang punya catatannya masing-masing. Jangan lupa Backup secara berkala ya.</p>
+  Silakan bagikan ke teman. Setiap orang punya catatannya masing-masing. Jangan lupa Backup secara berkala ya.<br>
+  Teks Alkitab Terjemahan Baru © Lembaga Alkitab Indonesia, dibuka melalui <a href="https://alkitab.sabda.org" target="_blank" rel="noopener" style="color:inherit">Alkitab SABDA</a>.</p>
 </footer>
 <div class="toast" id="toast">✓ Tersimpan</div>
 
@@ -234,13 +240,17 @@ const todayIdx = Y < 2027 ? -1 : Y > 2027 ? 364 :
 const MONTHS = []; DATA.forEach((r, i) => { const l = MONTHS[MONTHS.length - 1];
   if (!l || l.name !== r.bulan) MONTHS.push({ name: r.bulan, start: i, end: i }); else l.end = i; });
 
+const SINGLE = ["Obaja", "Filemon", "2 Yohanes", "3 Yohanes", "Yudas"];
+const sabda = s => "https://alkitab.sabda.org/passage.php?passage=" +
+  encodeURIComponent(s.split("; ").map(p => SINGLE.includes(p) ? p + " 1" : p).join("; "));
 function summaryHTML(i) {
   return isFilled(i) ? "✅ Jurnal pagi sudah ditulis" : "✍️ Tulis jurnal pagi: apa yang aku dapat & lakukan";
 }
 function readHTML(i, t, txt) {
   const k = i + t, sun = t === "p";
   return `<label class="read ${sun ? "sun" : "night"}"><input type="checkbox" data-k="${k}" ${state[k] ? "checked" : ""}>
-    <span class="tick"></span><span class="rtxt"><small>${sun ? "☀️ Pagi · Saat teduh" : "🌙 Malam · Sebelum tidur"}</small><b>${txt}</b></span></label>`;
+    <span class="tick"></span><span class="rtxt"><small>${sun ? "☀️ Pagi · Saat teduh" : "🌙 Malam · Sebelum tidur"}</small><b>${txt}</b></span>${
+    txt.startsWith("Hari bebas") ? "" : `<a class="baca" href="${sabda(txt)}" target="_blank" rel="noopener" title="Buka teks TB di Alkitab SABDA">📖 Baca</a>`}</label>`;
 }
 function dayHTML(i, open) {
   const r = DATA[i], [tgl, bln] = r.tanggal.split(" "), j = jurnal[i] || {};
