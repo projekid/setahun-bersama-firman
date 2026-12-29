@@ -384,50 +384,19 @@
         </div>
       </section>
 
-      <!-- KARTU FIRMAN / FLASHCARD HARIAN -->
+      <!-- JURNAL PAGI (NOTES CARD) -->
       <section class="widget w-ivory">
         <div class="whead">
           <div class="wtitle">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10h10M7 14h6"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
             <div>
-              <b>Kartu Firman</b>
-              <small>Unduh &amp; bagikan hari ini</small>
+              <b>Jurnal Pagi</b>
+              <small id="jDateSub">1 Januari 2027</small>
             </div>
           </div>
-          <div class="seg" id="fcSrc">
-            <button class="active" onclick="setFcSource('auto')">Firman</button>
-            <button onclick="setFcSource('mine')" title="Pakai isi jurnalmu hari ini">Catatanku</button>
-          </div>
+          <span class="saved-tag" id="savedTag">Tersimpan</span>
         </div>
-        <div class="fc-preview t-blush" id="fcPreview">
-          <span class="fc-ref" id="fcRef">LUKAS 1 · HARI 1</span>
-          <p class="fc-quote" id="fcQuote"></p>
-          <span class="fc-rule"></span>
-          <span class="fc-meta" id="fcMeta">Setahun Bersama Firman · 2027</span>
-        </div>
-        <div class="fc-bar">
-          <div class="fc-opts">
-            <div class="swatches" title="Pilih warna kartu">
-              <button class="sw s-blush active" data-th="blush" onclick="setFcTheme('blush')" aria-label="Warna Blush"></button>
-              <button class="sw s-rose" data-th="rose" onclick="setFcTheme('rose')" aria-label="Warna Dusty Rose"></button>
-              <button class="sw s-sage" data-th="sage" onclick="setFcTheme('sage')" aria-label="Warna Sage"></button>
-            </div>
-            <div class="seg" id="fcFmt" title="Pilih ukuran gambar">
-              <button class="active" onclick="setFcFormat('square')">1:1</button>
-              <button onclick="setFcFormat('story')">Story</button>
-            </div>
-          </div>
-          <div class="fc-actions">
-            <button class="fc-dl sec" id="btnShare" onclick="shareCard()" style="display:none">
-              <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-              Bagikan
-            </button>
-            <button class="fc-dl" onclick="downloadCard()">
-              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
-              Unduh PNG
-            </button>
-          </div>
-        </div>
+        <div class="jfields" id="jFields"></div>
       </section>
 
       <!-- PROGRES (HABITS SAGE CARD) -->
@@ -483,19 +452,50 @@
         </div>
       </section>
 
-      <!-- JURNAL PAGI (NOTES CARD) -->
+      <!-- KARTU FIRMAN / FLASHCARD HARIAN -->
       <section class="widget w-ivory">
         <div class="whead">
           <div class="wtitle">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10h10M7 14h6"/></svg>
             <div>
-              <b>Jurnal Pagi</b>
-              <small id="jDateSub">1 Januari 2027</small>
+              <b>Kartu Firman</b>
+              <small>Unduh &amp; bagikan hari ini</small>
             </div>
           </div>
-          <span class="saved-tag" id="savedTag">Tersimpan</span>
+          <div class="seg" id="fcSrc">
+            <button class="active" onclick="setFcSource('auto')">Firman</button>
+            <button onclick="setFcSource('mine')" title="Pakai isi jurnalmu hari ini">Catatanku</button>
+          </div>
         </div>
-        <div class="jfields" id="jFields"></div>
+        <div class="fc-preview t-blush" id="fcPreview">
+          <span class="fc-ref" id="fcRef">LUKAS 1 · HARI 1</span>
+          <p class="fc-quote" id="fcQuote"></p>
+          <span class="fc-rule"></span>
+          <span class="fc-meta" id="fcMeta">Setahun Bersama Firman · 2027</span>
+        </div>
+        <div class="fc-bar">
+          <div class="fc-opts">
+            <div class="swatches" title="Pilih warna kartu">
+              <button class="sw s-blush active" data-th="blush" onclick="setFcTheme('blush')" aria-label="Warna Blush"></button>
+              <button class="sw s-rose" data-th="rose" onclick="setFcTheme('rose')" aria-label="Warna Dusty Rose"></button>
+              <button class="sw s-sage" data-th="sage" onclick="setFcTheme('sage')" aria-label="Warna Sage"></button>
+            </div>
+            <div class="seg" id="fcFmt" title="Pilih ukuran gambar">
+              <button class="active" onclick="setFcFormat('square')">1:1</button>
+              <button onclick="setFcFormat('story')">Story</button>
+            </div>
+          </div>
+          <div class="fc-actions">
+            <button class="fc-dl sec" id="btnShare" onclick="shareCard()" style="display:none">
+              <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+              Bagikan
+            </button>
+            <button class="fc-dl" onclick="downloadCard()">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+              Unduh PNG
+            </button>
+          </div>
+        </div>
       </section>
 
       <!-- TARGET (GOALS CARD) -->
